@@ -10,6 +10,7 @@ const countySelect = document.getElementById("countySelect");
 const citySelect = document.getElementById("citySelect");
 
 let counties = [];
+let cities = [];
 
 // ورود و ثبت‌نام
 loginBtn.addEventListener("click", () => {
@@ -42,42 +43,44 @@ categories.forEach((category) => {
   });
 });
 
-// دریافت فهرست استان‌ها و شهرستان‌ها
+// دریافت اطلاعات استان‌ها، شهرستان‌ها و شهرها
 Promise.all([
   fetch("./provinces.json").then((response) => {
-    if (!response.ok) {
-      throw new Error("فایل استان‌ها دریافت نشد.");
-    }
+    if (!response.ok) throw new Error("خطا در دریافت استان‌ها");
     return response.json();
   }),
 
   fetch("./counties.json").then((response) => {
-    if (!response.ok) {
-      throw new Error("فایل شهرستان‌ها دریافت نشد.");
-    }
+    if (!response.ok) throw new Error("خطا در دریافت شهرستان‌ها");
+    return response.json();
+  }),
+
+  fetch("./cities-filtered.json").then((response) => {
+    if (!response.ok) throw new Error("خطا در دریافت شهرها");
     return response.json();
   })
 ])
-.then(([provinces, countiesData]) => {
+.then(([provincesData, countiesData, citiesData]) => {
   counties = countiesData;
+  cities = citiesData;
 
-  // نمایش استان‌ها
-  provinces.forEach((province) => {
+  provincesData.forEach((province) => {
     const option = document.createElement("option");
     option.value = province.id;
     option.textContent = province.name;
     provinceSelect.appendChild(option);
   });
 
-  console.log("استان‌ها و شهرستان‌ها دریافت شدند.");
+  console.log("اطلاعات مکانی با موفقیت دریافت شد.");
 })
 .catch((error) => {
   console.error("خطا در دریافت اطلاعات مکانی:", error);
+
   provinceSelect.innerHTML =
     '<option value="">خطا در دریافت اطلاعات</option>';
 });
 
-// انتخاب استان و نمایش شهرستان‌های آن
+// انتخاب استان و نمایش شهرستان‌ها
 provinceSelect.addEventListener("change", () => {
   const provinceId = Number(provinceSelect.value);
 
@@ -103,20 +106,42 @@ provinceSelect.addEventListener("change", () => {
     countySelect.appendChild(option);
   });
 
-  if (provinceCounties.length > 0) {
-    countySelect.disabled = false;
-  } else {
+  countySelect.disabled = provinceCounties.length === 0;
+
+  if (provinceCounties.length === 0) {
     countySelect.innerHTML =
       '<option value="">شهرستانی پیدا نشد</option>';
   }
 });
 
-// انتخاب شهرستان
+// انتخاب شهرستان و نمایش شهرهای آن
 countySelect.addEventListener("change", () => {
+  const countyId = Number(countySelect.value);
+
   citySelect.innerHTML =
-    '<option value="">فهرست شهرها در مرحله بعد فعال می‌شود</option>';
+    '<option value="">انتخاب شهر</option>';
 
   citySelect.disabled = true;
+
+  if (!countyId) return;
+
+  const countyCities = cities.filter(
+    (city) => Number(city.county_id) === countyId
+  );
+
+  countyCities.forEach((city) => {
+    const option = document.createElement("option");
+    option.value = city.id;
+    option.textContent = city.name;
+    citySelect.appendChild(option);
+  });
+
+  citySelect.disabled = countyCities.length === 0;
+
+  if (countyCities.length === 0) {
+    citySelect.innerHTML =
+      '<option value="">شهری پیدا نشد</option>';
+  }
 });
 
 // ثبت سرویس‌ورکر
