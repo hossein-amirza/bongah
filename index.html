@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#302216">
+  <meta name="description" content="بنگاه؛ بازار جامع معاملات ملکی ایران. معامله آسان.">
+
+  <title>بنگاه | معامله آسان</title>
+
+  <link rel="stylesheet" href="./style.css">
+  <link rel="manifest" href="./manifest.json">
+</head>
+
+<body>
+
+  <header class="top-header">
+    <div class="brand">
+      <h1>بنگاه</h1>
+      <p>معامله آسان</p>
+    </div>
+    <button id="loginBtn" class="login-btn">ورود / ثبت‌نام</button>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <h2>ملک دلخواهت را پیدا کن</h2>
+      <p>از خانه و آپارتمان تا زمین و باغ، در سراسر ایران</p>
+
+      <form id="searchForm" class="search-box">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="نام ملک، شهر یا منطقه..."
+          aria-label="جست‌وجوی ملک"
+        >
+        <button type="submit">جست‌وجو</button>
+      </form>
+    </section>
+
+    <section class="categories">
+      <h2>چه ملکی می‌خواهی؟</h2>
+
+      <div class="category-grid">
+        <button class="category" data-type="buy">
+          🏠
+          <span>خرید و فروش</span>
+        </button>
+
+        <button class="category" data-type="rent">
+          🔑
+          <span>رهن و اجاره</span>
+        </button>
+
+        <button class="category" data-type="land">
+          🌳
+          <span>زمین و باغ</span>
+        </button>
+
+        <button class="category" data-type="commercial">
+          🏢
+          <span>املاک تجاری</span>
+        </button>
+
+        <button class="category" data-type="villa">
+          🏡
+          <span>ویلا</span>
+        </button>
+
+        <button class="category" data-type="office">
+          🏬
+          <span>اداری</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="location-section">
+      <h2>جست‌وجو در سراسر ایران</h2>
+      <p>استان، شهرستان، شهر یا روستای موردنظرت را انتخاب کن.</p>
+
+      <button id="locationBtn" class="location-btn">
+        انتخاب موقعیت ملک
+      </button>
+    </section>
+
+    <section class="listings-section">
+      <h2>آخرین آگهی‌های املاک</h2>
+      <div id="listingsContainer">
+        <p class="empty-message">
+          آگهی‌های جدید به‌زودی در این قسمت نمایش داده می‌شوند.
+        </p>
+      </div>
+    </section>
+
+    <section class="publish-section">
+      <h2>ملکت را برای فروش یا اجاره ثبت کن</h2>
+      <p>آگهی خودت را ثبت کن تا متقاضیان آن را ببینند.</p>
+      <button id="addListingBtn" class="publish-btn">
+        + ثبت آگهی ملک
+      </button>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>بنگاه | معامله آسان</strong>
+    <p>محصولی از جهان ناب</p>
+    <small>تمام حقوق محفوظ است.</small>
+  </footer>
+
+  <script src="./app.js"></script>
+
+</body>
+</html>
