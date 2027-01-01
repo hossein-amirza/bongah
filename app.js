@@ -1,16 +1,20 @@
-
 const loginBtn = document.getElementById("loginBtn");
 const searchForm = document.getElementById("searchForm");
 const searchInput = document.getElementById("searchInput");
-const addListingBtn = document.getElementById("addListingBtn");
 const categories = document.querySelectorAll(".category");
 
 const provinceSelect = document.getElementById("provinceSelect");
 const countySelect = document.getElementById("countySelect");
 const citySelect = document.getElementById("citySelect");
 
+const listingForm = document.getElementById("listingForm");
+const propertyPhotos = document.getElementById("propertyPhotos");
+const photoPreview = document.getElementById("photoPreview");
+
 let counties = [];
 let cities = [];
+let selectedPhotos = [];
+let mainPhotoIndex = 0;
 
 // ورود و ثبت‌نام
 loginBtn.addEventListener("click", () => {
@@ -29,11 +33,6 @@ searchForm.addEventListener("submit", (event) => {
   }
 
   alert("جست‌وجوی «" + searchValue + "» به‌زودی فعال می‌شود.");
-});
-
-// ثبت آگهی
-addListingBtn.addEventListener("click", () => {
-  alert("بخش ثبت آگهی و بارگذاری عکس در حال آماده‌سازی است.");
 });
 
 // دسته‌بندی املاک
@@ -142,6 +141,126 @@ countySelect.addEventListener("change", () => {
     citySelect.innerHTML =
       '<option value="">شهری پیدا نشد</option>';
   }
+});
+
+// انتخاب تصاویر ملک
+propertyPhotos.addEventListener("change", (event) => {
+  const newFiles = Array.from(event.target.files);
+
+  if (selectedPhotos.length + newFiles.length > 10) {
+    alert("حداکثر می‌توانی ۱۰ تصویر برای هر آگهی انتخاب کنی.");
+    event.target.value = "";
+    return;
+  }
+
+  const validFiles = newFiles.filter((file) => {
+    return file.type.startsWith("image/");
+  });
+
+  selectedPhotos = selectedPhotos.concat(validFiles);
+
+  if (selectedPhotos.length > 0 && mainPhotoIndex === -1) {
+    mainPhotoIndex = 0;
+  }
+
+  renderPhotoPreview();
+
+  event.target.value = "";
+});
+
+// نمایش پیش‌نمایش تصاویر
+function renderPhotoPreview() {
+  photoPreview.innerHTML = "";
+
+  selectedPhotos.forEach((file, index) => {
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      const photoCard = document.createElement("div");
+      photoCard.className = "photo-card";
+
+      if (index === mainPhotoIndex) {
+        photoCard.classList.add("main-photo");
+      }
+
+      const image = document.createElement("img");
+      image.src = reader.result;
+      image.alt = "تصویر ملک " + (index + 1);
+
+      const photoActions = document.createElement("div");
+      photoActions.className = "photo-actions";
+
+      const mainButton = document.createElement("button");
+      mainButton.type = "button";
+      mainButton.textContent =
+        index === mainPhotoIndex ? "✓ عکس اصلی" : "انتخاب عکس اصلی";
+
+      mainButton.addEventListener("click", () => {
+        mainPhotoIndex = index;
+        renderPhotoPreview();
+      });
+
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.textContent = "حذف تصویر";
+
+      deleteButton.addEventListener("click", () => {
+        selectedPhotos.splice(index, 1);
+
+        if (selectedPhotos.length === 0) {
+          mainPhotoIndex = -1;
+        } else if (index === mainPhotoIndex) {
+          mainPhotoIndex = 0;
+        } else if (index < mainPhotoIndex) {
+          mainPhotoIndex--;
+        }
+
+        renderPhotoPreview();
+      });
+
+      photoActions.appendChild(mainButton);
+      photoActions.appendChild(deleteButton);
+
+      photoCard.appendChild(image);
+      photoCard.appendChild(photoActions);
+
+      photoPreview.appendChild(photoCard);
+    };
+
+    reader.readAsDataURL(file);
+  });
+}
+
+// ثبت فرم آگهی
+listingForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const listingTitle = document.getElementById("listingTitle").value.trim();
+  const listingType = document.getElementById("listingType").value;
+  const propertyType = document.getElementById("propertyType").value;
+  const listingArea = document.getElementById("listingArea").value;
+  const listingPrice = document.getElementById("listingPrice").value;
+
+  if (!listingTitle || !listingType || !propertyType ||
+      !listingArea || !listingPrice) {
+    alert("لطفاً اطلاعات ضروری آگهی را کامل کن.");
+    return;
+  }
+
+  if (selectedPhotos.length === 0) {
+    alert("لطفاً حداقل یک تصویر از ملک انتخاب کن.");
+    return;
+  }
+
+  alert(
+    "اطلاعات آگهی آماده شد.\n" +
+    "عنوان: " + listingTitle + "\n" +
+    "نوع معامله: " + listingType + "\n" +
+    "نوع ملک: " + propertyType + "\n" +
+    "تعداد تصاویر: " + selectedPhotos.length + "\n" +
+    "عکس اصلی: تصویر شماره " + (mainPhotoIndex + 1) +
+    "\n\nذخیره دائمی آگهی در مرحله بعد فعال می‌شود."
+  );
 });
 
 // ثبت سرویس‌ورکر
