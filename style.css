@@ -21,10 +21,12 @@ body {
   background: var(--cream);
   color: var(--text);
   line-height: 1.8;
+  font-size: 20px;
 }
 
 button,
-input {
+input,
+select {
   font-family: inherit;
   font-size: inherit;
 }
@@ -49,6 +51,7 @@ button {
   align-items: center;
   gap: 12px;
 }
+
 .brand-logo {
   width: 45px;
   height: 45px;
@@ -58,21 +61,24 @@ button {
   border-radius: 8px;
   flex-shrink: 0;
 }
+
 .brand h1 {
   color: #e7c58d;
-  font-size: 30px;
+  font-size: 40px;
 }
+
 .brand p {
   color: #e9d9c2;
-  font-size: 13px;
+  font-size: 22px;
 }
 
 .login-btn {
   background: transparent;
   border: 1px solid var(--gold);
   color: white;
-  padding: 9px 18px;
+  padding: 12px 20px;
   border-radius: 8px;
+  font-size: 22px;
 }
 
 main {
@@ -89,24 +95,24 @@ main {
 }
 
 .hero h2 {
-  font-size: 27px;
-  margin-bottom: 8px;
+  font-size: 48px;
+  margin-bottom: 12px;
 }
 
 .hero p {
   color: #e2d3bd;
-  font-size: 14px;
+  font-size: 26px;
   margin-bottom: 22px;
 }
 
 .search-box {
   display: flex;
-  max-width: 650px;
+  max-width: 750px;
   margin: auto;
   background: white;
-  padding: 5px;
+  padding: 7px;
   border-radius: 10px;
-  gap: 5px;
+  gap: 8px;
 }
 
 .search-box input {
@@ -114,17 +120,19 @@ main {
   min-width: 0;
   border: none;
   outline: none;
-  padding: 12px;
+  padding: 14px;
   color: var(--text);
+  font-size: 24px;
 }
 
 .search-box button,
 .publish-btn {
   background: var(--gold);
   color: #21170f;
-  padding: 11px 20px;
+  padding: 14px 22px;
   border-radius: 8px;
   font-weight: bold;
+  font-size: 24px;
 }
 
 .categories,
@@ -142,14 +150,14 @@ main {
 .location-section h2,
 .listings-section h2,
 .publish-section h2 {
-  font-size: 19px;
-  margin-bottom: 18px;
+  font-size: 38px;
+  margin-bottom: 22px;
 }
 
 .category-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  gap: 15px;
 }
 
 .category {
@@ -157,17 +165,17 @@ main {
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 20px 8px;
+  padding: 22px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  font-size: 25px;
+  gap: 10px;
+  font-size: 50px;
   transition: 0.2s;
 }
 
 .category span {
-  font-size: 13px;
+  font-size: 26px;
   font-weight: bold;
 }
 
@@ -179,22 +187,43 @@ main {
 .location-section p,
 .publish-section p {
   color: var(--muted);
-  font-size: 14px;
-  margin-bottom: 15px;
+  font-size: 26px;
+  margin-bottom: 18px;
+}
+
+.location-select {
+  display: block;
+  width: 100%;
+  min-height: 68px;
+  padding: 14px 18px;
+  margin: 16px 0;
+  font-size: 26px;
+  font-family: inherit;
+  color: #302216;
+  background-color: #fff;
+  border: 2px solid #c9bda9;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.location-select:disabled {
+  background-color: #eeeae3;
+  cursor: not-allowed;
 }
 
 .location-btn {
   background: var(--brown-light);
   color: white;
-  padding: 11px 20px;
+  padding: 14px 22px;
   border-radius: 8px;
+  font-size: 24px;
 }
 
 .empty-message {
   color: var(--muted);
   text-align: center;
   padding: 25px 10px;
-  font-size: 14px;
+  font-size: 24px;
 }
 
 .publish-section {
@@ -203,60 +232,8 @@ main {
 }
 
 .publish-btn {
-  margin-top: 5px;
+  margin-top: 8px;
 }
-
-footer {
-  background: var(--brown);
-  color: white;
-  text-align: center;
-  padding: 25px 15px;
-  margin-top: 35px;
-}
-
-footer p {
-  color: #e7c58d;
-  font-size: 13px;
-}
-
-footer small {
-  color: #c9b9a3;
-  font-size: 11px;
-}
-
-@media (max-width: 600px) {
-  .top-header {
-    padding: 14px 4%;
-  }
-
-  .brand h1 {
-    font-size: 25px;
-  }
-
-  .hero {
-    padding: 32px 15px;
-  }
-
-  .hero h2 {
-    font-size: 21px;
-  }
-
-  .category-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .categories,
-  .location-section,
-  .listings-section,
-  .publish-section {
-    padding: 18px;
-  }
-
-  .search-box button {
-    padding: 10px 13px;
-  }
-}
-/* طراحی کارت‌های آگهی املاک */
 
 .listings-grid {
   display: grid;
@@ -289,31 +266,50 @@ footer small {
 }
 
 .property-info h3 {
-  font-size: 17px;
-  margin-bottom: 10px;
+  font-size: 34px;
+  margin-bottom: 12px;
 }
 
 .property-info p {
-  font-size: 12px;
+  font-size: 24px;
   color: var(--muted);
-  margin-bottom: 7px;
+  margin-bottom: 9px;
 }
 
 .property-info strong {
   display: block;
   color: var(--brown-light);
-  font-size: 16px;
-  margin-top: 12px;
+  font-size: 32px;
+  margin-top: 14px;
 }
 
 .property-info span {
   display: inline-block;
-  margin-top: 10px;
-  padding: 4px 10px;
+  margin-top: 12px;
+  padding: 7px 12px;
   border-radius: 6px;
   background: var(--cream);
   color: var(--brown-light);
-  font-size: 11px;
+  font-size: 22px;
+}
+
+footer {
+  background: var(--brown);
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+  margin-top: 35px;
+  font-size: 24px;
+}
+
+footer p {
+  color: #e7c58d;
+  font-size: 24px;
+}
+
+footer small {
+  color: #c9b9a3;
+  font-size: 20px;
 }
 
 @media (max-width: 750px) {
@@ -322,33 +318,122 @@ footer small {
   }
 }
 
+@media (max-width: 600px) {
+  body {
+    font-size: 18px;
+  }
+
+  .top-header {
+    padding: 14px 4%;
+  }
+
+  .brand h1 {
+    font-size: 34px;
+  }
+
+  .brand p {
+    font-size: 18px;
+  }
+
+  .login-btn {
+    font-size: 18px;
+    padding: 10px 12px;
+  }
+
+  .hero {
+    padding: 32px 15px;
+  }
+
+  .hero h2 {
+    font-size: 34px;
+  }
+
+  .hero p {
+    font-size: 21px;
+  }
+
+  .search-box {
+    flex-direction: column;
+  }
+
+  .search-box input {
+    font-size: 20px;
+  }
+
+  .search-box button {
+    font-size: 20px;
+    padding: 12px;
+  }
+
+  .categories h2,
+  .location-section h2,
+  .listings-section h2,
+  .publish-section h2 {
+    font-size: 30px;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .category {
+    font-size: 42px;
+  }
+
+  .category span {
+    font-size: 22px;
+  }
+
+  .location-section p,
+  .publish-section p {
+    font-size: 20px;
+  }
+
+  .location-select {
+    min-height: 60px;
+    font-size: 21px;
+  }
+
+  .location-btn,
+  .publish-btn {
+    font-size: 20px;
+  }
+
+  .categories,
+  .location-section,
+  .listings-section,
+  .publish-section {
+    padding: 18px;
+  }
+
+  .property-info h3 {
+    font-size: 27px;
+  }
+
+  .property-info p {
+    font-size: 19px;
+  }
+
+  .property-info strong {
+    font-size: 25px;
+  }
+
+  .property-info span {
+    font-size: 18px;
+  }
+
+  footer,
+  footer p {
+    font-size: 20px;
+  }
+
+  footer small {
+    font-size: 17px;
+  }
+}
+
 @media (max-width: 480px) {
   .listings-grid {
     grid-template-columns: 1fr;
   }
-}
-/* فهرست‌های انتخاب موقعیت ملک */
-
-.location-select {
-  display: block;
-  width: 100%;
-  min-height: 55px;
-  padding: 12px 16px;
-  margin: 14px 0;
-  font-size: 17px;
-  font-family: inherit;
-  color: #302216;
-  background-color: #fff;
-  border: 1px solid #c9bda9;
-  border-radius: 10px;
-  cursor: pointer;
-}
-
-.location-select:disabled {
-  background-color: #eeeae3;
-  cursor: not-allowed;
-}
-
-.location-section {
-  padding: 24px;
 }
