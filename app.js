@@ -400,7 +400,144 @@ listingForm.addEventListener("submit", (event) => {
     "\n\nذخیره دائمی آگهی در مرحله بعد فعال می‌شود."
   );
 });
+// اطلاعات آگهی‌های نمونه و گالری تصاویر
+const sampleProperties = [
+  {
+    title: "ویلای مدرن و زیبا",
+    location: "مازندران، نوشهر",
+    area: "۲۵۰ متر زمین | ۱۸۰ متر بنا",
+    price: "۸ میلیارد تومان",
+    type: "فروش ویلا",
+    description: "ویلای مدرن و زیبا در منطقه نوشهر.",
+  },
+  {
+    title: "آپارتمان نوساز",
+    location: "تهران، منطقه ۲۲",
+    area: "۱۲۰ متر | ۲ خواب",
+    price: "۹ میلیارد تومان",
+    type: "فروش آپارتمان",
+    description: "آپارتمان نوساز با دو اتاق خواب.",
+  },
+  {
+    title: "خانه حیاط‌دار",
+    location: "اصفهان، سپاهان‌شهر",
+    area: "۲۰۰ متر زمین | ۱۵۰ متر بنا",
+    price: "۶ میلیارد تومان",
+    type: "فروش خانه",
+    description: "خانه حیاط‌دار در سپاهان‌شهر اصفهان.",
+  }
+];
 
+let activeGalleryImages = [];
+let activeGalleryIndex = 0;
+
+const propertyCards = document.querySelectorAll(".property-card");
+const propertyDetails = document.getElementById("propertyDetails");
+const listingsSection = document.querySelector(".listings-section");
+const publishSection = document.getElementById("publishSection");
+
+const galleryMainImage = document.getElementById("galleryMainImage");
+const galleryThumbnails = document.getElementById("galleryThumbnails");
+
+function showGalleryImage(index) {
+  if (activeGalleryImages.length === 0) return;
+
+  activeGalleryIndex =
+    (index + activeGalleryImages.length) % activeGalleryImages.length;
+
+  galleryMainImage.src = activeGalleryImages[activeGalleryIndex];
+  galleryMainImage.style.cursor = "zoom-in";
+
+  galleryMainImage.onclick = () => {
+    openLargePhoto(activeGalleryImages[activeGalleryIndex]);
+  };
+
+  galleryThumbnails.innerHTML = "";
+
+  activeGalleryImages.forEach((src, imageIndex) => {
+    const thumbnail = document.createElement("img");
+
+    thumbnail.src = src;
+    thumbnail.alt = "تصویر شماره " + (imageIndex + 1);
+
+    if (imageIndex === activeGalleryIndex) {
+      thumbnail.classList.add("active-thumbnail");
+    }
+
+    thumbnail.addEventListener("click", () => {
+      showGalleryImage(imageIndex);
+    });
+
+    galleryThumbnails.appendChild(thumbnail);
+  });
+
+  document.getElementById("previousPhoto").disabled =
+    activeGalleryImages.length <= 1;
+
+  document.getElementById("nextPhoto").disabled =
+    activeGalleryImages.length <= 1;
+}
+
+// باز کردن جزئیات آگهی
+propertyCards.forEach((card, index) => {
+  card.style.cursor = "pointer";
+
+  card.addEventListener("click", () => {
+    const property = sampleProperties[index];
+
+    if (!property) return;
+
+    const cardImage = card.querySelector("img");
+
+    activeGalleryImages = cardImage ? [cardImage.src] : [];
+    activeGalleryIndex = 0;
+
+    document.getElementById("detailTitle").textContent =
+      property.title;
+
+    document.getElementById("detailLocation").textContent =
+      "📍 " + property.location;
+
+    document.getElementById("detailArea").textContent =
+      "📐 " + property.area;
+
+    document.getElementById("detailPrice").textContent =
+      "💰 " + property.price;
+
+    document.getElementById("detailType").textContent =
+      property.type;
+
+    document.getElementById("detailDescription").textContent =
+      property.description;
+
+    showGalleryImage(0);
+
+    listingsSection.hidden = true;
+    publishSection.hidden = true;
+    propertyDetails.hidden = false;
+
+    propertyDetails.scrollIntoView({ behavior: "smooth" });
+  });
+});
+
+// تصویر قبلی
+document.getElementById("previousPhoto").addEventListener("click", () => {
+  showGalleryImage(activeGalleryIndex - 1);
+});
+
+// تصویر بعدی
+document.getElementById("nextPhoto").addEventListener("click", () => {
+  showGalleryImage(activeGalleryIndex + 1);
+});
+
+// بازگشت به فهرست آگهی‌ها
+document.getElementById("backToListings").addEventListener("click", () => {
+  propertyDetails.hidden = true;
+  listingsSection.hidden = false;
+  publishSection.hidden = false;
+
+  listingsSection.scrollIntoView({ behavior: "smooth" });
+});
 // ثبت سرویس‌ورکر
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
