@@ -1,0 +1,15 @@
+
+{
+  "id": "./",
+  "name": "بنگاه | معامله آسان",
+  "short_name": "بنگاه",
+  "description": "سامانه جامع معاملات ملکی ایران؛ محصولی از جهان ناب",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f2e9",
+  "theme_color": "#302216"
+}
