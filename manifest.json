@@ -11,12 +11,17 @@
   "orientation": "portrait",
   "background_color": "#f7f2e9",
   "theme_color": "#302216",
-  "icons": [
-    {
-      "src": "./icon.png",
-      "sizes": "1254x1254",
-      "type": "image/png",
-      "purpose": "any"
-    }
-  ]
-}
+ "icons": [
+  {
+    "src": "./bongah-icon-192.png",
+    "sizes": "192x192",
+    "type": "image/png",
+    "purpose": "any"
+  },
+  {
+    "src": "./bongah-icon-512.png",
+    "sizes": "512x512",
+    "type": "image/png",
+    "purpose": "any"
+  }
+]
