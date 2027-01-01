@@ -49,14 +49,13 @@ button {
   align-items: center;
   gap: 12px;
 }
-
 .brand-logo {
-  width: 45px;
-  height: 45px;
-  max-width: 45px;
-  max-height: 45px;
+  width: 14px;
+  height: 14px;
+  max-width: 14px;
+  max-height: 14px;
   object-fit: contain;
-  border-radius: 8px;
+  border-radius: 3px;
   flex-shrink: 0;
 }
 .brand h1 {
