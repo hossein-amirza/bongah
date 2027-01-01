@@ -142,9 +142,63 @@ countySelect.addEventListener("change", () => {
       '<option value="">شهری پیدا نشد</option>';
   }
 });
+// فشرده‌سازی تصاویر برای کاهش حجم
+function compressImage(file) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    const reader = new FileReader();
 
-// انتخاب تصاویر ملک
-propertyPhotos.addEventListener("change", (event) => {
+    reader.onload = () => {
+      image.src = reader.result;
+    };
+
+    reader.onerror = () => reject(new Error("خطا در خواندن تصویر"));
+
+    image.onload = () => {
+      const maxSize = 2000;
+      let width = image.width;
+      let height = image.height;
+
+      if (width > maxSize || height > maxSize) {
+        const scale = Math.min(maxSize / width, maxSize / height);
+        width = Math.round(width * scale);
+        height = Math.round(height * scale);
+      }
+
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+
+      const context = canvas.getContext("2d");
+      context.drawImage(image, 0, 0, width, height);
+
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          reject(new Error("فشرده‌سازی تصویر انجام نشد"));
+          return;
+        }
+
+        const compressedFile = new File(
+          [blob],
+          file.name.replace(/\.[^/.]+$/, "") + ".jpg",
+          {
+            type: "image/jpeg",
+            lastModified: Date.now()
+          }
+        );
+
+        resolve(compressedFile);
+      }, "image/jpeg", 0.85);
+    };
+
+    image.onerror = () => reject(new Error("فرمت تصویر قابل پردازش نیست"));
+
+    reader.readAsDataURL(file);
+  });
+}
+
+// انتخاب و فشرده‌سازی تصاویر ملک
+propertyPhotos.addEventListener("change", async (event) => {
   const newFiles = Array.from(event.target.files);
 
   if (selectedPhotos.length + newFiles.length > 10) {
@@ -153,20 +207,100 @@ propertyPhotos.addEventListener("change", (event) => {
     return;
   }
 
-  const validFiles = newFiles.filter((file) => {
-    return file.type.startsWith("image/");
-  });
+  const validFiles = newFiles.filter((file) =>
+    file.type.startsWith("image/")
+  );
 
-  selectedPhotos = selectedPhotos.concat(validFiles);
-
-  if (selectedPhotos.length > 0 && mainPhotoIndex === -1) {
-    mainPhotoIndex = 0;
+  if (validFiles.length === 0) {
+    alert("لطفاً فایل تصویری انتخاب کن.");
+    event.target.value = "";
+    return;
   }
 
-  renderPhotoPreview();
+  try {
+    const compressedFiles = await Promise.all(
+      validFiles.map((file) => compressImage(file))
+    );
+
+    selectedPhotos = selectedPhotos.concat(compressedFiles);
+
+    if (mainPhotoIndex === -1) {
+      mainPhotoIndex = 0;
+    }
+
+    renderPhotoPreview();
+
+    alert("تصاویر با موفقیت آماده و کم‌حجم شدند.");
+  } catch (error) {
+    console.error(error);
+    alert("در آماده‌سازی تصاویر مشکلی پیش آمد. دوباره تلاش کن.");
+  }
 
   event.target.value = "";
 });
+
+// نمایش بزرگ تصویر با کلیک
+function openLargePhoto(src) {
+  const overlay = document.createElement("div");
+
+  overlay.style.cssText = `
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    padding: 20px;
+    cursor: zoom-out;
+  `;
+
+  const largeImage = document.createElement("img");
+  largeImage.src = src;
+  largeImage.alt = "نمایش بزرگ تصویر ملک";
+
+  largeImage.style.cssText = `
+    max-width: 95%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 12px;
+    cursor: default;
+  `;
+
+  const closeButton = document.createElement("button");
+  closeButton.type = "button";
+  closeButton.textContent = "✕";
+
+  closeButton.style.cssText = `
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 30px;
+    color: white;
+    background: #8b4513;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+  `;
+
+  closeButton.addEventListener("click", () => overlay.remove());
+
+  overlay.addEventListener("click", (event) => {
+    if (event.target === overlay) {
+      overlay.remove();
+    }
+  });
+
+  largeImage.addEventListener("click", (event) => {
+    event.stopPropagation();
+  });
+
+  overlay.appendChild(largeImage);
+  overlay.appendChild(closeButton);
+  document.body.appendChild(overlay);
+}
 
 // نمایش پیش‌نمایش تصاویر
 function renderPhotoPreview() {
@@ -186,6 +320,11 @@ function renderPhotoPreview() {
       const image = document.createElement("img");
       image.src = reader.result;
       image.alt = "تصویر ملک " + (index + 1);
+      image.style.cursor = "zoom-in";
+
+      image.addEventListener("click", () => {
+        openLargePhoto(reader.result);
+      });
 
       const photoActions = document.createElement("div");
       photoActions.className = "photo-actions";
@@ -230,7 +369,6 @@ function renderPhotoPreview() {
     reader.readAsDataURL(file);
   });
 }
-
 // ثبت فرم آگهی
 listingForm.addEventListener("submit", (event) => {
   event.preventDefault();
