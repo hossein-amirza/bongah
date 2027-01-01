@@ -44,11 +44,23 @@ button {
   box-shadow: 0 3px 12px #0002;
 }
 
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
 .brand h1 {
   color: #e7c58d;
   font-size: 30px;
 }
-
 .brand p {
   color: #e9d9c2;
   font-size: 13px;
