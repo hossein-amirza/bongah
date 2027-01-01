@@ -43,3 +43,11 @@ categories.forEach((category) => {
     alert("دسته‌بندی انتخاب‌شده: " + type);
   });
 });
+// ثبت سرویس‌ورکر بنگاه
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("بنگاه آماده است"))
+      .catch((error) => console.error("خطا:", error));
+  });
+}
