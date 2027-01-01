@@ -327,3 +327,28 @@ footer small {
     grid-template-columns: 1fr;
   }
 }
+/* فهرست‌های انتخاب موقعیت ملک */
+
+.location-select {
+  display: block;
+  width: 100%;
+  min-height: 55px;
+  padding: 12px 16px;
+  margin: 14px 0;
+  font-size: 17px;
+  font-family: inherit;
+  color: #302216;
+  background-color: #fff;
+  border: 1px solid #c9bda9;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.location-select:disabled {
+  background-color: #eeeae3;
+  cursor: not-allowed;
+}
+
+.location-section {
+  padding: 24px;
+}
