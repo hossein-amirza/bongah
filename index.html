@@ -135,14 +135,94 @@
 
   </div>
 </section>
-    <section class="publish-section">
-      <h2>ملکت را برای فروش یا اجاره ثبت کن</h2>
-      <p>آگهی خودت را ثبت کن تا متقاضیان آن را ببینند.</p>
-      <button id="addListingBtn" class="publish-btn">
-        + ثبت آگهی ملک
-      </button>
-    </section>
+<section class="publish-section" id="publishSection">
+  <h2>ثبت آگهی ملک</h2>
+  <p>مشخصات ملک را وارد کن و تصاویر آن را بارگذاری کن.</p>
 
+  <form id="listingForm" class="listing-form">
+
+    <label for="listingTitle">عنوان آگهی</label>
+    <input
+      type="text"
+      id="listingTitle"
+      placeholder="مثلاً آپارتمان نوساز در تهران"
+      required
+    >
+
+    <label for="listingType">نوع معامله</label>
+    <select id="listingType" required>
+      <option value="">انتخاب نوع معامله</option>
+      <option value="فروش">خرید و فروش</option>
+      <option value="رهن و اجاره">رهن و اجاره</option>
+    </select>
+
+    <label for="propertyType">نوع ملک</label>
+    <select id="propertyType" required>
+      <option value="">انتخاب نوع ملک</option>
+      <option value="آپارتمان">آپارتمان</option>
+      <option value="خانه">خانه</option>
+      <option value="ویلا">ویلا</option>
+      <option value="زمین">زمین</option>
+      <option value="باغ">باغ</option>
+      <option value="مغازه">مغازه</option>
+      <option value="دفتر اداری">دفتر اداری</option>
+    </select>
+
+    <label for="listingArea">متراژ (متر مربع)</label>
+    <input
+      type="number"
+      id="listingArea"
+      min="1"
+      placeholder="مثلاً ۱۲۰"
+      required
+    >
+
+    <label for="listingPrice">قیمت (تومان)</label>
+    <input
+      type="number"
+      id="listingPrice"
+      min="0"
+      placeholder="مبلغ را وارد کن"
+      required
+    >
+
+    <label for="listingDescription">توضیحات ملک</label>
+    <textarea
+      id="listingDescription"
+      rows="5"
+      placeholder="ویژگی‌ها و امکانات ملک را توضیح بده..."
+    ></textarea>
+
+    <div class="photo-upload-section">
+      <h3>تصاویر ملک</h3>
+      <p>می‌توانی چند تصویر از گالری یا دوربین انتخاب کنی.</p>
+
+      <label for="propertyPhotos" class="photo-upload-button">
+        📷 انتخاب تصاویر ملک
+      </label>
+
+      <input
+        type="file"
+        id="propertyPhotos"
+        accept="image/*"
+        multiple
+        hidden
+      >
+
+      <div id="photoPreview" class="photo-preview"></div>
+
+      <p class="photo-help">
+        برای هر آگهی حداکثر ۱۰ تصویر انتخاب کن.
+        تصویر اول به‌صورت پیش‌فرض عکس اصلی است.
+      </p>
+    </div>
+
+    <button type="submit" class="publish-btn">
+      ثبت آگهی
+    </button>
+
+  </form>
+</section>
   </main>
 
   <footer>
