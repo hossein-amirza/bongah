@@ -79,15 +79,22 @@
         </button>
       </div>
     </section>
-
     <section class="location-section">
-      <h2>جست‌وجو در سراسر ایران</h2>
-      <p>استان، شهرستان، شهر یا روستای موردنظرت را انتخاب کن.</p>
+  <h2>جست‌وجو در سراسر ایران</h2>
+  <p>استان، شهرستان، شهر یا روستای موردنظرت را انتخاب کن.</p>
 
-      <button id="locationBtn" class="location-btn">
-        انتخاب موقعیت ملک
-      </button>
-    </section>
+  <select id="provinceSelect" class="location-select">
+    <option value="">انتخاب استان</option>
+  </select>
+
+  <select id="countySelect" class="location-select" disabled>
+    <option value="">ابتدا استان را انتخاب کن</option>
+  </select>
+
+  <select id="citySelect" class="location-select" disabled>
+    <option value="">ابتدا شهرستان را انتخاب کن</option>
+  </select>
+</section>
 <section class="listings-section">
   <h2>آخرین آگهی‌های املاک</h2>
 
