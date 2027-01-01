@@ -51,12 +51,14 @@ button {
 }
 
 .brand-logo {
-  width: 55px;
-  height: 55px;
+  width: 45px;
+  height: 45px;
+  max-width: 45px;
+  max-height: 45px;
   object-fit: contain;
-  border-radius: 10px;
+  border-radius: 8px;
+  flex-shrink: 0;
 }
-
 .brand h1 {
   color: #e7c58d;
   font-size: 30px;
